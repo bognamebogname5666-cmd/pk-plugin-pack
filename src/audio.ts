@@ -1,8 +1,8 @@
 import { required } from './dom';
 import waveforms from '../shared/waveforms.json';
+import { bandChange, bandRange, initSpectrum, type TrackId } from './spectrum';
 
-type TrackId = keyof typeof waveforms;
-type Track = { id: TrackId; title: string; seconds: number };
+type Track = { id: TrackId; title: string; seconds: number; note?: string };
 export type DemoId = 'air' | 'facet';
 
 const demos: Record<DemoId, { title: string; description: string; tracks: [Track, ...Track[]] }> = {
@@ -11,7 +11,8 @@ const demos: Record<DemoId, { title: string; description: string; tracks: [Track
     description: 'Mid Air и High Air · 60%',
     tracks: [
       { id: 'air-dry', title: 'До', seconds: 8 },
-      { id: 'air-wet', title: 'После', seconds: 8 }
+      { id: 'air-wet', title: 'После', seconds: 8 },
+      { id: 'air-delta', title: 'Разница', seconds: 8, note: 'Обработанный сигнал минус исходный. Громкость поднята для прослушивания.' }
     ]
   },
   facet: {
@@ -38,6 +39,14 @@ export function initAudio() {
   const seek = required<HTMLInputElement>('#audio-seek');
   const time = required('#audio-time');
   const wave = required('#audio-wave');
+  const timeline = required('.timeline', panel);
+  const monitorStatus = required('#monitor-status');
+  const legend = required('#spectrum-legend');
+  const reading = required('#listen-reading');
+  const help = required('#listen-help');
+  const airHelp = help.textContent;
+  const change = required('#band-change');
+  const drawSpectrum = initSpectrum(required<HTMLCanvasElement>('#spectrum-canvas'), audio);
   const warning = required('#audio-error');
   const title = required('#demo-title');
   const description = required('#demo-description');
@@ -48,6 +57,8 @@ export function initAudio() {
   let pendingTime: number | undefined;
   let playAttempt = 0;
   let bars: HTMLSpanElement[] = [];
+  change.textContent = `${new Intl.NumberFormat('ru', { signDisplay: 'exceptZero', maximumFractionDigits: 1 }).format(bandChange)} дБ`;
+  required('#band-range').textContent = `${bandRange} кГц · среднее по записи`;
 
   const duration = () => Number.isFinite(audio.duration) ? audio.duration : activeTrack.seconds;
 
@@ -58,12 +69,15 @@ export function initAudio() {
     seek.value = String(Math.round(fraction * Number(seek.max)));
     seek.setAttribute('aria-valuetext', `${formatTime(position)} из ${formatTime(length)}`);
     time.textContent = `${formatTime(position)} / ${formatTime(length)}`;
+    timeline.style.setProperty('--position', `${fraction * 100}%`);
     for (const [index, bar] of bars.entries()) bar.classList.toggle('is-played', (index + 1) / bars.length <= fraction);
+    drawSpectrum(activeTrack.id, position);
   }
 
   function syncPlayback() {
     const playing = !audio.paused && !audio.ended;
     playButton.classList.toggle('is-playing', playing);
+    panel.classList.toggle('is-playing', playing);
     playButton.setAttribute('aria-label', playing ? 'Пауза' : 'Воспроизвести');
   }
 
@@ -93,6 +107,14 @@ export function initAudio() {
     wave.replaceChildren(...bars);
   }
 
+  function updateTrackDisplay() {
+    panel.dataset.signal = activeTrack.id;
+    reading.hidden = activeDemo !== 'air';
+    description.textContent = activeTrack.note ?? demos[activeDemo].description;
+    monitorStatus.textContent = activeTrack.title;
+    legend.hidden = activeDemo !== 'air' || activeTrack.id === 'air-delta';
+  }
+
   function selectTrack(track: Track, keepPosition = false, resume = false) {
     const position = keepPosition ? pendingTime ?? audio.currentTime : 0;
     ++playAttempt;
@@ -102,6 +124,7 @@ export function initAudio() {
     audio.src = `${import.meta.env.BASE_URL}media/audio/${track.id}.mp3`;
     audio.load();
     renderWave();
+    updateTrackDisplay();
     for (const button of variants.querySelectorAll('button')) {
       button.setAttribute('aria-pressed', String(button.dataset.track === track.id));
     }
@@ -113,7 +136,8 @@ export function initAudio() {
   function renderDemo() {
     const demo = demos[activeDemo];
     title.textContent = demo.title;
-    description.textContent = demo.description;
+    help.textContent = activeDemo === 'air' ? airHelp : 'Переключайте тембры PK Facet. График показывает частоты выбранного звука.';
+    updateTrackDisplay();
     for (const button of demoButtons) button.setAttribute('aria-pressed', String(button.dataset.demoOption === activeDemo));
     variants.replaceChildren(...demo.tracks.map(track => {
       const button = document.createElement('button');

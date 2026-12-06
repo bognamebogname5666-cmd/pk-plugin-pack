@@ -2,10 +2,12 @@ import './styles.css';
 import { initNavigation } from './navigation';
 import { initCatalog } from './catalog';
 import { initAudio } from './audio';
+import { initMotion } from './motion';
 import { required } from './dom';
 
 initNavigation();
 initCatalog(initAudio());
+initMotion();
 
 const copy = required<HTMLButtonElement>('#copy-build');
 const commands = required('#build-commands');

@@ -28,6 +28,7 @@ export function initCatalog(selectDemo: (id: DemoId) => void) {
     let matches = 0;
     const words = foldWords(search.value).split(/\s+/).filter(Boolean);
     const limited = category === 'all' && words.length === 0;
+    list.classList.toggle('is-showcase', limited);
 
     for (const { plugin, row, searchable } of items) {
       const match = (category === 'all' || plugin.category === category) && words.every(word => searchable.includes(word));

@@ -9,7 +9,7 @@ function renderCatalog() {
     );
     const image = plugin.image === false ? '' : `
         <span class="plugin-screen"><img src="./media/ui/${id}.webp" loading="lazy" decoding="async" alt=""></span>`;
-    return `<li class="plugin-card" data-item="${id}" data-category="${category}">
+    return `<li class="plugin-card" data-item="${id}" data-category="${category}" data-reveal>
       <button type="button" class="plugin-open" data-plugin="${id}" aria-haspopup="dialog">${image}
         <span class="plugin-body">
           <span class="plugin-title"><strong>PK ${name}</strong><span class="card-arrow" aria-hidden="true">↗</span></span>

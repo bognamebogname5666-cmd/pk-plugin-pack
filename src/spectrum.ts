@@ -1,0 +1,126 @@
+import signal from '../shared/spectra.json';
+
+export type TrackId = keyof typeof signal.tracks;
+
+const traces = {
+  dry: '#70dbcc',
+  wet: '#ffac85',
+  delta: '#cbc3ff',
+  facet: '#70dbcc'
+};
+const ticks = [100, 200, 500, 1000, 2000, 4000, 8000, 16000, 18000];
+const lowestDb = -90;
+const highestDb = -6;
+
+export function initSpectrum(canvas: HTMLCanvasElement, audio: HTMLAudioElement) {
+  const context = canvas.getContext('2d');
+  if (!context) return (_track: TrackId, _position: number) => {};
+
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let track: TrackId = 'air-dry';
+  let position = 0;
+  let visible = false;
+  let frame = 0;
+  let width = 0;
+  let height = 0;
+  const x = (frequency: number) => Math.log(frequency / signal.low) / Math.log(signal.high / signal.low) * width;
+  const y = (db: number) => (highestDb - Math.max(lowestDb, Math.min(db, highestDb))) / (highestDb - lowestDb) * height;
+
+  function draw(time: number) {
+    if (!context || !width || !height) return;
+    context.clearRect(0, 0, width, height);
+    const compare = track === 'air-dry' || track === 'air-wet';
+    if (compare) {
+      context.fillStyle = '#ffac8510';
+      const lower = x(signal.highBand[0]);
+      context.fillRect(lower, 0, x(signal.highBand[1]) - lower, height);
+    }
+    context.beginPath();
+    for (let i = 0; i < 5; i++) {
+      const line = Math.round((height - 1) * i / 4) + .5;
+      context.moveTo(0, line);
+      context.lineTo(width, line);
+    }
+    for (const frequency of ticks) {
+      const line = Math.min(Math.floor(x(frequency)), width - 1) + .5;
+      context.moveTo(line, 0);
+      context.lineTo(line, height);
+    }
+    context.strokeStyle = '#8894a638';
+    context.lineWidth = 1;
+    context.stroke();
+
+    function curve(id: TrackId, color: string, selected: boolean) {
+      if (!context) return;
+      const series = signal.tracks[id];
+      const index = Math.max(0, Math.min(time / signal.frameStep, series.frames.length - 1));
+      const start = Math.floor(index);
+      const from = time > 0 ? series.frames[start] : series.mean;
+      const to = time > 0 ? series.frames[Math.min(start + 1, series.frames.length - 1)] : series.mean;
+      context.beginPath();
+      for (let i = 0; i < from.length; i++) {
+        const horizontal = i * width / (from.length - 1);
+        const vertical = y(from[i] + (to[i] - from[i]) * (index - start));
+        if (i === 0) context.moveTo(horizontal, vertical);
+        else context.lineTo(horizontal, vertical);
+      }
+      context.lineWidth = selected ? 1.9 : 1.15;
+      context.globalAlpha = selected ? 1 : .65;
+      context.strokeStyle = color;
+      context.lineJoin = 'round';
+      context.stroke();
+      context.globalAlpha = 1;
+    }
+
+    if (compare) {
+      const dry = track === 'air-dry';
+      curve(dry ? 'air-wet' : 'air-dry', dry ? traces.wet : traces.dry, false);
+      curve(track, dry ? traces.dry : traces.wet, true);
+    } else {
+      curve(track, track === 'air-delta' ? traces.delta : traces.facet, true);
+    }
+  }
+
+  function sync() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    if (!visible || motion.matches || audio.paused || audio.ended || audio.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || document.hidden) return;
+    const tick = () => {
+      draw(audio.currentTime);
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+  }
+
+  const resize = () => {
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    draw(position);
+  };
+  new ResizeObserver(resize).observe(canvas);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      sync();
+    }).observe(canvas);
+  } else {
+    visible = true;
+  }
+  for (const event of ['play', 'playing', 'pause', 'waiting', 'ended', 'emptied']) audio.addEventListener(event, sync);
+  document.addEventListener('visibilitychange', sync);
+  motion.addEventListener('change', sync);
+  resize();
+
+  return (selected: TrackId, seconds: number) => {
+    track = selected;
+    position = seconds;
+    if (!frame || audio.seeking) draw(position);
+  };
+}
+
+export const bandChange = signal.highDeltaDb;
+export const bandRange = signal.highBand.map(frequency => frequency / 1000).join('–');

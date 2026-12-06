@@ -1,4 +1,4 @@
-.build-section { padding-block: clamp(57px, 7vw, 100px); }
+.build-section { padding-block: clamp(57px, 7vw, 100px); background: #1a2026; border-block: 1px solid #303a42; }
 .build-inner { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 6vw, 94px); }
 .build-inner h2 { font-size: clamp(38px, 4.65vw, 66px); max-width: 560px; }
 .build-inner p { color: var(--muted); }
@@ -12,10 +12,10 @@
 .build-guide p { margin-top: 10px; font-size: .91rem; }
 .build-guide code { font-family: var(--mono); }
 .build-guide p code { font-size: .85em; overflow-wrap: anywhere; }
-.command-header { display: flex; justify-content: space-between; align-items: center; gap: 5px; padding: 8px 13px; margin-top: 16px; border-radius: 4px 4px 0 0; background: #343129; color: var(--paper); font: .83rem var(--mono); }
-.command-header button { border: 0; background: transparent; padding: 5px; color: #ffad97; font: inherit; }
+.command-header { display: flex; justify-content: space-between; align-items: center; gap: 5px; padding: 8px 13px; margin-top: 16px; border-radius: 4px 4px 0 0; background: #29343e; color: var(--paper); font: .83rem var(--mono); }
+.command-header button { border: 0; background: transparent; padding: 5px; color: var(--accent); font: inherit; }
 .command-header button:hover { text-decoration: underline; text-underline-offset: 3px; }
-.build-guide pre { margin: 0; padding: 14px 13px; border-radius: 0 0 4px 4px; background: var(--night); color: #eee8da; font: .82rem / 1.8 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.build-guide pre { margin: 0; padding: 14px 13px; border-radius: 0 0 4px 4px; background: var(--night); color: var(--paper); font: .82rem / 1.8 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 8px 15px; min-height: 84px; padding-block: 12px; }
 .footer-inner > span, .footer-inner > a:last-child { color: var(--quiet); font: .82rem var(--mono); }
 
