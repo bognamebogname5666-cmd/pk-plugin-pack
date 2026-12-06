@@ -3,7 +3,7 @@ import { required } from './dom';
 import type { DemoId } from './audio';
 
 const initialLimit = 6;
-const foldWords = (value: string) => value.toLocaleLowerCase('ru').replaceAll('ё', 'е').trim();
+const foldWords = (value: string) => value.toLowerCase().trim();
 
 export function initCatalog(selectDemo: (id: DemoId) => void) {
   const list = required<HTMLUListElement>('#plugin-list');
@@ -19,8 +19,6 @@ export function initCatalog(selectDemo: (id: DemoId) => void) {
     row: required<HTMLLIElement>(`[data-item="${plugin.id}"]`, list),
     searchable: foldWords(`PK ${plugin.name} ${plugin.type} ${plugin.summary}`)
   }));
-  const forms: Record<string, string> = { one: 'плагин', few: 'плагина', many: 'плагинов', other: 'плагинов' };
-  const plural = new Intl.PluralRules('ru');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const movements = new Map<HTMLElement, Animation>();
   let category = 'all';
@@ -46,11 +44,11 @@ export function initCatalog(selectDemo: (id: DemoId) => void) {
       row.hidden = !match || (limited && !expanded && matches > initialLimit);
     }
     count.textContent = limited && !expanded && matches > initialLimit
-      ? `Показано ${initialLimit} из ${matches}`
-      : `${matches} ${forms[plural.select(matches)]}`;
+      ? `Showing ${initialLimit} of ${matches}`
+      : `${matches} ${matches === 1 ? 'plugin' : 'plugins'}`;
     empty.hidden = matches !== 0;
     more.hidden = !limited || matches <= initialLimit;
-    showAll.textContent = expanded ? 'Свернуть каталог' : `Показать все ${catalog.length} плагинов`;
+    showAll.textContent = expanded ? 'Show fewer plugins' : `Show all ${catalog.length} plugins`;
     showAll.setAttribute('aria-expanded', String(expanded));
     for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.categoryFilter === category));
     if (!animate) return;
@@ -80,13 +78,6 @@ export function initCatalog(selectDemo: (id: DemoId) => void) {
       render();
     });
   }
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-route-filter]')) {
-    link.addEventListener('click', () => {
-      category = link.dataset.routeFilter ?? 'all';
-      search.value = '';
-      render();
-    });
-  }
   search.addEventListener('input', () => render());
   reduced.addEventListener('change', () => {
     if (!reduced.matches) return;
@@ -108,7 +99,9 @@ export function initCatalog(selectDemo: (id: DemoId) => void) {
   const dialog = required<HTMLDialogElement>('#plugin-dialog');
   const title = required('#detail-title');
   const type = required('#detail-type');
-  const image = required<HTMLImageElement>('#detail-image');
+  const media = required('#detail-media');
+  const image = document.createElement('img');
+  image.id = 'detail-image';
   const description = required('#detail-description');
   const features = required('#detail-features');
   const demoLink = required<HTMLAnchorElement>('#detail-demo');
@@ -128,13 +121,13 @@ export function initCatalog(selectDemo: (id: DemoId) => void) {
     title.textContent = `PK ${plugin.name}`;
     type.textContent = plugin.type;
     description.textContent = plugin.details ?? plugin.summary;
-    image.hidden = plugin.image === false;
-    if (image.hidden) {
-      image.removeAttribute('src');
-      image.alt = '';
+    media.hidden = plugin.image === false;
+    if (media.hidden) {
+      media.replaceChildren();
     } else {
       image.src = `${import.meta.env.BASE_URL}media/ui/${plugin.id}.webp`;
-      image.alt = `Интерфейс PK ${plugin.name}`;
+      image.alt = `PK ${plugin.name} plugin interface`;
+      media.replaceChildren(image);
     }
     features.replaceChildren(...(plugin.features ?? []).map(feature => {
       const item = document.createElement('li');

@@ -9,13 +9,12 @@ function renderCatalog() {
     );
     const image = plugin.image === false ? '' : `
         <span class="plugin-screen"><img src="./media/ui/${id}.webp" loading="lazy" decoding="async" alt=""></span>`;
-    return `<li class="plugin-card" data-item="${id}" data-category="${category}" data-reveal>
-      <button type="button" class="plugin-open" data-plugin="${id}" aria-haspopup="dialog">${image}
-        <span class="plugin-body">
-          <span class="plugin-title"><strong>PK ${name}</strong><span class="card-arrow" aria-hidden="true">↗</span></span>
-          <span class="plugin-type">${type}</span>
-          <span class="plugin-summary">${summary}</span>
-        </span>
+    return `<li class="plugin-card" data-item="${id}" data-category="${category}">
+      <button type="button" class="plugin-open" data-plugin="${id}" aria-haspopup="dialog" aria-label="View PK ${name}">
+        <span class="plugin-body"><strong>PK ${name}</strong><span class="plugin-type">${type}</span></span>
+        <span class="plugin-summary">${summary}</span>
+        ${image}
+        <span class="detail-mark" aria-hidden="true"></span>
       </button>
     </li>`;
   }).join('\n');

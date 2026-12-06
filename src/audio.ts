@@ -7,17 +7,17 @@ export type DemoId = 'air' | 'facet';
 
 const demos: Record<DemoId, { title: string; description: string; tracks: [Track, ...Track[]] }> = {
   air: {
-    title: 'Вокал до и после',
-    description: 'Mid Air и High Air · 60%',
+    title: 'Vocal presence',
+    description: 'Mid Air and High Air, both at 60%',
     tracks: [
-      { id: 'air-dry', title: 'До', seconds: 8 },
-      { id: 'air-wet', title: 'После', seconds: 8 },
-      { id: 'air-delta', title: 'Разница', seconds: 8, note: 'Обработанный сигнал минус исходный. Громкость поднята для прослушивания.' }
+      { id: 'air-dry', title: 'Dry', seconds: 8 },
+      { id: 'air-wet', title: 'Processed', seconds: 8 },
+      { id: 'air-delta', title: 'Delta', seconds: 8, note: 'Processed signal minus dry, boosted for listening.' }
     ]
   },
   facet: {
-    title: 'Тембры синтезатора',
-    description: 'Примеры из PK Facet',
+    title: 'Synth patches',
+    description: 'Three sounds from PK Facet',
     tracks: [
       { id: 'facet-supersaw', title: 'Supersaw', seconds: 2.2 },
       { id: 'facet-glass', title: 'Glass', seconds: 2.5 },
@@ -46,7 +46,7 @@ export function initAudio() {
   const help = required('#listen-help');
   const airHelp = help.textContent;
   const change = required('#band-change');
-  const drawSpectrum = initSpectrum(required<HTMLCanvasElement>('#spectrum-canvas'), audio);
+  const drawSpectrum = initSpectrum(required<HTMLCanvasElement>('#spectrum-canvas'), audio, required<HTMLButtonElement>('#spectrum-focus'));
   const warning = required('#audio-error');
   const title = required('#demo-title');
   const description = required('#demo-description');
@@ -59,8 +59,8 @@ export function initAudio() {
   let bars: HTMLSpanElement[] = [];
   let modeMotion: Animation | undefined;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  change.textContent = `${new Intl.NumberFormat('ru', { signDisplay: 'exceptZero', maximumFractionDigits: 1 }).format(bandChange)} дБ`;
-  required('#band-range').textContent = `${bandRange} кГц · среднее по записи`;
+  change.textContent = `${new Intl.NumberFormat('en', { signDisplay: 'exceptZero', maximumFractionDigits: 1 }).format(bandChange)} dB`;
+  required('#band-range').textContent = `Average level change at ${bandRange} kHz for this take`;
 
   const duration = () => Number.isFinite(audio.duration) ? audio.duration : activeTrack.seconds;
 
@@ -69,7 +69,7 @@ export function initAudio() {
     const position = pendingTime ?? audio.currentTime;
     const fraction = Math.min(position / length, 1);
     seek.value = String(Math.round(fraction * Number(seek.max)));
-    seek.setAttribute('aria-valuetext', `${formatTime(position)} из ${formatTime(length)}`);
+    seek.setAttribute('aria-valuetext', `${formatTime(position)} of ${formatTime(length)}`);
     time.textContent = `${formatTime(position)} / ${formatTime(length)}`;
     timeline.style.setProperty('--position', `${fraction * 100}%`);
     const waveform = waveforms[activeTrack.id];
@@ -84,7 +84,7 @@ export function initAudio() {
     const playing = !audio.paused && !audio.ended;
     playButton.classList.toggle('is-playing', playing);
     panel.classList.toggle('is-playing', playing);
-    playButton.setAttribute('aria-label', playing ? 'Пауза' : 'Воспроизвести');
+    playButton.setAttribute('aria-label', playing ? 'Pause' : 'Play');
   }
 
   function loadPosition() {
@@ -149,7 +149,7 @@ export function initAudio() {
   function renderDemo() {
     const demo = demos[activeDemo];
     title.textContent = demo.title;
-    help.textContent = activeDemo === 'air' ? airHelp : 'Переключайте тембры PK Facet. График показывает частоты выбранного звука.';
+    help.textContent = activeDemo === 'air' ? airHelp : 'Switch between three Facet patches and watch the spectrum of each sound.';
     updateTrackDisplay();
     for (const button of demoButtons) button.setAttribute('aria-pressed', String(button.dataset.demoOption === activeDemo));
     variants.replaceChildren(...demo.tracks.map(track => {
@@ -190,7 +190,7 @@ export function initAudio() {
   muteButton.addEventListener('click', () => {
     audio.muted = !audio.muted;
     muteButton.setAttribute('aria-pressed', String(audio.muted));
-    muteButton.textContent = audio.muted ? 'Звук выкл.' : 'Звук вкл.';
+    muteButton.textContent = audio.muted ? 'Sound off' : 'Sound on';
   });
   seek.addEventListener('input', () => {
     pendingTime = duration() * Number(seek.value) / Number(seek.max);

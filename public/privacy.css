@@ -1,0 +1,16 @@
+:root {
+  color-scheme: light;
+  --paper: #e3e5dc;
+  --ink: #20211e;
+  --accent: #894621;
+  --rule: #a09a8e;
+  --body: "Source Sans 3", sans-serif;
+  --display: "Barlow Condensed", sans-serif;
+}
+@font-face { font-family: "Source Sans 3"; src: url("./fonts/source-sans-3.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("./fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.1rem/1.6 var(--body); }
+main { width: min(90%, 38rem); margin-inline: auto; padding-block: 4rem; }
+h1 { font: 700 clamp(3.5rem, 9vw, 6rem)/.95 var(--display); margin-block: 1.3rem 2rem; border-bottom: 1px solid var(--rule); padding-bottom: .6rem; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }

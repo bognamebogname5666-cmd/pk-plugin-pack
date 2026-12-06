@@ -12,7 +12,7 @@ const ticks = [100, 200, 500, 1000, 2000, 4000, 8000, 16000, 18000];
 const lowestDb = -90;
 const highestDb = -6;
 
-export function initSpectrum(canvas: HTMLCanvasElement, audio: HTMLAudioElement) {
+export function initSpectrum(canvas: HTMLCanvasElement, audio: HTMLAudioElement, focusButton: HTMLButtonElement) {
   const context = canvas.getContext('2d');
   if (!context) return (_track: TrackId, _position: number) => {};
 
@@ -23,7 +23,15 @@ export function initSpectrum(canvas: HTMLCanvasElement, audio: HTMLAudioElement)
   let frame = 0;
   let width = 0;
   let height = 0;
-  const x = (frequency: number) => Math.log(frequency / signal.low) / Math.log(signal.high / signal.low) * width;
+  let focused = false;
+  const lowBand = signal.highBand[0];
+  const highBand = signal.highBand[1];
+  const focusedTicks = [lowBand, 5000, 6000, 7000, 8000, highBand];
+  const x = (frequency: number) => {
+    const low = focused ? lowBand : signal.low;
+    const high = focused ? highBand : signal.high;
+    return Math.log(frequency / low) / Math.log(high / low) * width;
+  };
   const y = (db: number) => (highestDb - Math.max(lowestDb, Math.min(db, highestDb))) / (highestDb - lowestDb) * height;
 
   function draw(time: number) {
@@ -41,7 +49,7 @@ export function initSpectrum(canvas: HTMLCanvasElement, audio: HTMLAudioElement)
       context.moveTo(0, line);
       context.lineTo(width, line);
     }
-    for (const frequency of ticks) {
+    for (const frequency of focused ? focusedTicks : ticks) {
       const line = Math.min(Math.floor(x(frequency)), width - 1) + .5;
       context.moveTo(line, 0);
       context.lineTo(line, height);
@@ -59,7 +67,8 @@ export function initSpectrum(canvas: HTMLCanvasElement, audio: HTMLAudioElement)
       const to = time > 0 ? series.frames[Math.min(start + 1, series.frames.length - 1)] : series.mean;
       context.beginPath();
       for (let i = 0; i < from.length; i++) {
-        const horizontal = i * width / (from.length - 1);
+        const frequency = signal.low * (signal.high / signal.low) ** (i / (from.length - 1));
+        const horizontal = x(frequency);
         const vertical = y(from[i] + (to[i] - from[i]) * (index - start));
         if (i === 0) context.moveTo(horizontal, vertical);
         else context.lineTo(horizontal, vertical);
@@ -123,6 +132,16 @@ export function initSpectrum(canvas: HTMLCanvasElement, audio: HTMLAudioElement)
   for (const event of ['play', 'playing', 'pause', 'waiting', 'ended', 'emptied']) audio.addEventListener(event, sync);
   document.addEventListener('visibilitychange', sync);
   motion.addEventListener('change', sync);
+  focusButton.addEventListener('click', () => {
+    focused = !focused;
+    focusButton.setAttribute('aria-pressed', String(focused));
+    focusButton.textContent = focused ? 'Show full spectrum' : 'Zoom to 4 to 9 kHz';
+    const figure = canvas.closest('figure');
+    for (const axis of figure?.querySelectorAll<HTMLElement>('[data-axis]') ?? []) {
+      axis.hidden = axis.dataset.axis !== (focused ? 'focus' : 'full');
+    }
+    draw(position);
+  });
   resize();
 
   return (selected: TrackId, seconds: number) => {

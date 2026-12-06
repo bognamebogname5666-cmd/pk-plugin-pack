@@ -8,7 +8,8 @@ const root = realpathSync(fileURLToPath(new URL('../', import.meta.url)));
 const editions = {
   v1: '0057b627bff5b370ad10f74e9d4f2aa86e7d5792',
   v2: '7a1db662246e4dff135400683494908c02dfd384',
-  v3: '68df4cb6af65c153a5761a66a4abbf3b0b55aac8'
+  v3: '68df4cb6af65c153a5761a66a4abbf3b0b55aac8',
+  v4: '9d9adc216e7ab8aa1cddb1f700730f491ede3099'
 };
 const npm = process.env.npm_execpath;
 if (!npm) throw new Error('Run this script with npm run build:pages.');
@@ -39,11 +40,11 @@ try {
 
   const staging = join(scratch, 'publish');
   cpSync(old.v3, staging, { recursive: true });
-  for (const [edition, dist] of Object.entries({ ...old, v4: join(root, 'dist') })) {
+  for (const [edition, dist] of Object.entries({ ...old, v5: join(root, 'dist') })) {
     if (!existsSync(join(dist, 'index.html'))) throw new Error(`${edition} has no built index.html.`);
     cpSync(dist, join(staging, edition), { recursive: true });
   }
-  // Preserve the stable v3 root, and publish the four versions as sibling paths.
+  // Preserve the stable v3 root and publish the editions as sibling paths.
   if (existsSync(output)) {
     if (lstatSync(output).isSymbolicLink() || dirname(realpathSync(output)) !== root) {
       throw new Error('pages-dist is not a local directory in the repository.');
@@ -51,7 +52,7 @@ try {
     rmSync(output, { recursive: true });
   }
   cpSync(staging, output, { recursive: true });
-  console.log('Pages output ready: / and /v1/, /v2/, /v3/, /v4/');
+  console.log('Pages output ready: / and /v1/, /v2/, /v3/, /v4/, /v5/');
 } finally {
   if (dirname(realpathSync(scratch)) === tempRoot) rmSync(scratch, { recursive: true, force: true });
 }
