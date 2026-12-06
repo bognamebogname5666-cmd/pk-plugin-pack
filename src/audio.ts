@@ -57,6 +57,8 @@ export function initAudio() {
   let pendingTime: number | undefined;
   let playAttempt = 0;
   let bars: HTMLSpanElement[] = [];
+  let modeMotion: Animation | undefined;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   change.textContent = `${new Intl.NumberFormat('ru', { signDisplay: 'exceptZero', maximumFractionDigits: 1 }).format(bandChange)} дБ`;
   required('#band-range').textContent = `${bandRange} кГц · среднее по записи`;
 
@@ -70,6 +72,9 @@ export function initAudio() {
     seek.setAttribute('aria-valuetext', `${formatTime(position)} из ${formatTime(length)}`);
     time.textContent = `${formatTime(position)} / ${formatTime(length)}`;
     timeline.style.setProperty('--position', `${fraction * 100}%`);
+    const waveform = waveforms[activeTrack.id];
+    const pulse = waveform[Math.min(waveform.length - 1, Math.floor(fraction * waveform.length))] / 100;
+    playButton.style.setProperty('--pulse', String(pulse));
     for (const [index, bar] of bars.entries()) bar.classList.toggle('is-played', (index + 1) / bars.length <= fraction);
     drawSpectrum(activeTrack.id, position);
   }
@@ -125,6 +130,13 @@ export function initAudio() {
     audio.load();
     renderWave();
     updateTrackDisplay();
+    modeMotion?.cancel();
+    if (!reduced.matches) {
+      modeMotion = wave.animate([
+        { opacity: .32, transform: 'scaleY(.82)' },
+        { opacity: 1, transform: 'scaleY(1)' }
+      ], { duration: 300, easing: 'ease-out' });
+    }
     for (const button of variants.querySelectorAll('button')) {
       button.setAttribute('aria-pressed', String(button.dataset.track === track.id));
     }
@@ -190,6 +202,9 @@ export function initAudio() {
   });
   audio.addEventListener('timeupdate', updateTimeline);
   audio.addEventListener('error', () => { warning.hidden = false; });
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) modeMotion?.cancel();
+  });
   for (const event of ['play', 'pause', 'ended', 'emptied']) audio.addEventListener(event, syncPlayback);
 
   audio.preload = 'metadata';

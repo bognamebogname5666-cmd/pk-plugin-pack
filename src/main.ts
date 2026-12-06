@@ -3,10 +3,12 @@ import { initNavigation } from './navigation';
 import { initCatalog } from './catalog';
 import { initAudio } from './audio';
 import { initMotion } from './motion';
+import { initSignalScenes } from './signal-scenes';
 import { required } from './dom';
 
 initNavigation();
 initCatalog(initAudio());
+initSignalScenes();
 initMotion();
 
 const copy = required<HTMLButtonElement>('#copy-build');

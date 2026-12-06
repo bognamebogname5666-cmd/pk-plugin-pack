@@ -21,14 +21,24 @@ export function initCatalog(selectDemo: (id: DemoId) => void) {
   }));
   const forms: Record<string, string> = { one: 'плагин', few: 'плагина', many: 'плагинов', other: 'плагинов' };
   const plural = new Intl.PluralRules('ru');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const movements = new Map<HTMLElement, Animation>();
   let category = 'all';
   let expanded = false;
 
-  function render() {
+  function render(allowAnimation = true) {
     let matches = 0;
     const words = foldWords(search.value).split(/\s+/).filter(Boolean);
     const limited = category === 'all' && words.length === 0;
-    list.classList.toggle('is-showcase', limited);
+    const animate = allowAnimation && !reduced.matches;
+    const old = new Map<HTMLElement, DOMRect>();
+    for (const animation of movements.values()) animation.cancel();
+    movements.clear();
+    if (animate) {
+      for (const { row } of items) {
+        if (!row.hidden) old.set(row, row.getBoundingClientRect());
+      }
+    }
 
     for (const { plugin, row, searchable } of items) {
       const match = (category === 'all' || plugin.category === category) && words.every(word => searchable.includes(word));
@@ -43,6 +53,25 @@ export function initCatalog(selectDemo: (id: DemoId) => void) {
     showAll.textContent = expanded ? 'Свернуть каталог' : `Показать все ${catalog.length} плагинов`;
     showAll.setAttribute('aria-expanded', String(expanded));
     for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.categoryFilter === category));
+    if (!animate) return;
+
+    let delay = 0;
+    for (const { row } of items) {
+      if (row.hidden || row.matches(':focus-within')) continue;
+      const next = row.getBoundingClientRect();
+      if (next.bottom < 0 || next.top > innerHeight) continue;
+      const previous = old.get(row);
+      const x = previous ? previous.left - next.left : 0;
+      const y = previous ? previous.top - next.top : 13;
+      if (previous && Math.abs(x) + Math.abs(y) < 1) continue;
+      const movement = row.animate([
+        { transform: `translate(${x}px, ${y}px)`, opacity: previous ? 1 : .25 },
+        { transform: 'none', opacity: 1 }
+      ], { duration: 330, delay: previous ? 0 : delay, fill: 'backwards', easing: 'cubic-bezier(.2,.75,.28,1)' });
+      movements.set(row, movement);
+      movement.addEventListener('finish', () => movements.delete(row), { once: true });
+      if (!previous) delay = Math.min(delay + 24, 110);
+    }
   }
 
   for (const button of filters) {
@@ -51,7 +80,12 @@ export function initCatalog(selectDemo: (id: DemoId) => void) {
       render();
     });
   }
-  search.addEventListener('input', render);
+  search.addEventListener('input', () => render());
+  reduced.addEventListener('change', () => {
+    if (!reduced.matches) return;
+    for (const animation of movements.values()) animation.cancel();
+    movements.clear();
+  });
   showAll.addEventListener('click', () => {
     expanded = !expanded;
     render();
@@ -77,6 +111,8 @@ export function initCatalog(selectDemo: (id: DemoId) => void) {
     const target = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('[data-plugin]') : null;
     const plugin = catalog.find(item => item.id === target?.dataset.plugin);
     if (!plugin) return;
+    dialog.dataset.category = plugin.category;
+    dialog.dataset.item = plugin.id;
     title.textContent = `PK ${plugin.name}`;
     type.textContent = plugin.type;
     description.textContent = plugin.details ?? plugin.summary;
@@ -110,5 +146,5 @@ export function initCatalog(selectDemo: (id: DemoId) => void) {
     required<HTMLHeadingElement>('.listen-copy h2').focus({ preventScroll: true });
   });
   toolbar.hidden = false;
-  render();
+  render(false);
 }

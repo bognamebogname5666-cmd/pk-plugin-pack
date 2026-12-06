@@ -3,8 +3,8 @@ import signal from '../shared/spectra.json';
 export type TrackId = keyof typeof signal.tracks;
 
 const traces = {
-  dry: '#70dbcc',
-  wet: '#ffac85',
+  dry: '#8ce6ce',
+  wet: '#ffc58e',
   delta: '#cbc3ff',
   facet: '#70dbcc'
 };
@@ -31,7 +31,7 @@ export function initSpectrum(canvas: HTMLCanvasElement, audio: HTMLAudioElement)
     context.clearRect(0, 0, width, height);
     const compare = track === 'air-dry' || track === 'air-wet';
     if (compare) {
-      context.fillStyle = '#ffac8510';
+      context.fillStyle = '#ffc58e16';
       const lower = x(signal.highBand[0]);
       context.fillRect(lower, 0, x(signal.highBand[1]) - lower, height);
     }
@@ -46,7 +46,7 @@ export function initSpectrum(canvas: HTMLCanvasElement, audio: HTMLAudioElement)
       context.moveTo(line, 0);
       context.lineTo(line, height);
     }
-    context.strokeStyle = '#8894a638';
+    context.strokeStyle = '#c2a2d13d';
     context.lineWidth = 1;
     context.stroke();
 
@@ -70,6 +70,16 @@ export function initSpectrum(canvas: HTMLCanvasElement, audio: HTMLAudioElement)
       context.lineJoin = 'round';
       context.stroke();
       context.globalAlpha = 1;
+      if (selected) {
+        context.lineTo(width, height);
+        context.lineTo(0, height);
+        context.closePath();
+        const fill = context.createLinearGradient(0, 0, 0, height);
+        fill.addColorStop(0, color + '38');
+        fill.addColorStop(1, color + '02');
+        context.fillStyle = fill;
+        context.fill();
+      }
     }
 
     if (compare) {

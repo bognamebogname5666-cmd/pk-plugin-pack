@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101419">
+    <meta name="theme-color" content="#f7f5ef">
     <meta name="description" content="PK Plugin Pack от PackAudio — 26 аудиоэффектов и волновой синтезатор для Windows. Каталог, скриншоты и аудиодемо.">
     <title>PK Plugin Pack — аудиоплагины PackAudio</title>
     <link rel="icon" href="./favicon.png" type="image/png">
@@ -38,11 +38,16 @@
             </div>
           </div>
           <figure class="hero-figure" data-intro>
-            <div class="hero-art">
-              <img class="hero-back" src="./media/ui/facet.webp" width="1302" height="841" alt="" fetchpriority="low">
-              <img class="hero-front" src="./media/ui/tame.webp" width="1252" height="737" alt="Интерфейс PK Tame с графиком подавления резонансов" fetchpriority="high">
+            <div class="hero-art" id="signal-stage" data-scene="contour">
+              <canvas id="signal-art" aria-hidden="true"></canvas>
+              <img id="signal-plugin" class="hero-front" src="./media/ui/contour.webp" width="1352" height="761" alt="Интерфейс эквалайзера PK Contour с настроенными полосами" fetchpriority="high">
             </div>
-            <figcaption><span class="figure-tick" aria-hidden="true"></span> PK Tame / PK Facet</figcaption>
+            <figcaption class="sr-only" id="signal-caption">PK Contour — параметрический эквалайзер</figcaption>
+            <div class="hero-scenes" id="hero-scenes" role="group" aria-label="Плагины на главной" hidden>
+              <button type="button" data-scene-choice="contour" aria-controls="signal-stage" aria-pressed="true"><span></span><b>Contour</b><small>Эквалайзер</small></button>
+              <button type="button" data-scene-choice="tame" aria-controls="signal-stage" aria-pressed="false"><span></span><b>Tame</b><small>Резонансы</small></button>
+              <button type="button" data-scene-choice="facet" aria-controls="signal-stage" aria-pressed="false"><span></span><b>Facet</b><small>Синтезатор</small></button>
+            </div>
           </figure>
         </div>
         <dl class="shell hero-facts" data-reveal>
@@ -56,7 +61,7 @@
       <section id="plugins" class="catalog-section">
         <div class="shell">
           <div class="section-heading" data-reveal>
-            <div><h2>Набор плагинов</h2><p>Откройте карточку, чтобы рассмотреть интерфейс и возможности.</p></div>
+            <div><h2>Набор плагинов</h2><p>Найдите инструмент по задаче или откройте его карточку, чтобы рассмотреть интерфейс.</p></div>
             <p class="catalog-count" id="catalog-count" role="status">27 плагинов</p>
           </div>
           <div class="catalog-toolbar" id="catalog-toolbar" data-reveal hidden>

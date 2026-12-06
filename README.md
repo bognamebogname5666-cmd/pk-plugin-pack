@@ -18,7 +18,7 @@ npm start
 
 - `src/` содержит стили и TypeScript для каталога, навигации и аудиоплеера.
 - `shared/plugins.json` содержит названия, категории и описания.
-- `public/media/ui/` содержит оригинальные скриншоты PluginPack из `design/paper-module/` в WebP.
+- `public/media/ui/` содержит скриншоты PluginPack в WebP. Для Contour используется кадр с настроенными полосами из `design/eq-concepts/`, для остальных плагинов — `design/paper-module/`.
 - `public/media/audio/` содержит демо из `references/listen/air/` и `references/listen/facet/`, включая разность обработанного и исходного вокала. `shared/spectra.json` и `shared/waveforms.json` рассчитаны из аудиофайлов.
 
 Для повторного расчёта графиков установите FFmpeg и выполните `node build/measure-audio.mjs "путь к PluginPack/references/listen/air"`.
