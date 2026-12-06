@@ -80,6 +80,13 @@ export function initCatalog(selectDemo: (id: DemoId) => void) {
       render();
     });
   }
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-route-filter]')) {
+    link.addEventListener('click', () => {
+      category = link.dataset.routeFilter ?? 'all';
+      search.value = '';
+      render();
+    });
+  }
   search.addEventListener('input', () => render());
   reduced.addEventListener('change', () => {
     if (!reduced.matches) return;
@@ -111,6 +118,11 @@ export function initCatalog(selectDemo: (id: DemoId) => void) {
     const target = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('[data-plugin]') : null;
     const plugin = catalog.find(item => item.id === target?.dataset.plugin);
     if (!plugin) return;
+    const from = target?.getBoundingClientRect();
+    if (from) {
+      dialog.style.setProperty('--entry-x', `${Math.max(-50, Math.min(50, (from.left + from.width / 2 - innerWidth / 2) * .18))}px`);
+      dialog.style.setProperty('--entry-y', `${Math.max(-38, Math.min(38, (from.top + from.height / 2 - innerHeight / 2) * .2))}px`);
+    }
     dialog.dataset.category = plugin.category;
     dialog.dataset.item = plugin.id;
     title.textContent = `PK ${plugin.name}`;

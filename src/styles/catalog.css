@@ -73,14 +73,14 @@ body:has(.plugin-dialog[open]) { overflow: hidden; }
 @supports (transition-behavior: allow-discrete) {
   .plugin-dialog {
     opacity: 0;
-    transform: translateY(18px) scale(.973);
+    transform: translate(var(--entry-x, 0px), var(--entry-y, 18px)) scale(.955);
     transition: opacity .23s ease, transform .32s cubic-bezier(.2,.75,.3,1), display .32s allow-discrete, overlay .32s allow-discrete;
   }
   .plugin-dialog[open] { opacity: 1; transform: none; }
   .plugin-dialog::backdrop { background: #25163800; transition: background-color .3s, display .32s allow-discrete, overlay .32s allow-discrete; }
   .plugin-dialog[open]::backdrop { background: #251638a8; }
   @starting-style {
-    .plugin-dialog[open] { opacity: 0; transform: translateY(18px) scale(.973); }
+    .plugin-dialog[open] { opacity: 0; transform: translate(var(--entry-x, 0px), var(--entry-y, 18px)) scale(.955); }
     .plugin-dialog[open]::backdrop { background: #25163800; }
   }
 }

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f7f5ef">
+    <meta name="theme-color" content="#f7f3e9">
     <meta name="description" content="PK Plugin Pack от PackAudio — 26 аудиоэффектов и волновой синтезатор для Windows. Каталог, скриншоты и аудиодемо.">
     <title>PK Plugin Pack — аудиоплагины PackAudio</title>
     <link rel="icon" href="./favicon.png" type="image/png">
@@ -14,10 +14,10 @@
       <div class="shell header-inner">
         <a class="wordmark" href="#top" aria-label="PackAudio, начало страницы"><span class="brand-mark" aria-hidden="true">PK</span>PackAudio</a>
         <nav class="desktop-nav" aria-label="Основная навигация">
-          <a href="#plugins">Плагины</a>
-          <a href="#listen">Аудиодемо</a>
+          <a href="#plugins" data-section-link>Плагины</a>
+          <a href="#listen" data-section-link>Аудиодемо</a>
         </nav>
-        <a class="button header-button" href="#build">Сборка <span aria-hidden="true">↗</span></a>
+        <a class="button header-button" href="#build" data-section-link>Сборка <span aria-hidden="true">↗</span></a>
         <button type="button" class="menu-toggle button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav"><span class="menu-icon" aria-hidden="true"></span></button>
         <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильная навигация" hidden>
           <a href="#plugins">Плагины</a>
@@ -25,20 +25,21 @@
           <a href="#build">Сборка</a>
         </nav>
       </div>
+      <div class="reading-progress" aria-hidden="true"></div>
     </header>
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
         <div class="shell hero-inner">
-          <div class="hero-copy" data-intro>
-            <h1 id="hero-title">PK Plugin<br>Pack<span>.</span></h1>
-            <p>Плагины для сведения, мастеринга и саунд-дизайна. От коррекции вокала до финального лимитера.</p>
-            <div class="hero-actions">
+          <div class="hero-copy">
+            <h1 id="hero-title"><span class="title-line" data-intro="line">PK Plugin</span><span class="title-line" data-intro="line">Pack<span class="title-stop">.</span></span></h1>
+            <p data-intro>Плагины для сведения, мастеринга и саунд-дизайна. От коррекции вокала до финального лимитера.</p>
+            <div class="hero-actions" data-intro>
               <a class="button button-primary" href="#plugins">Смотреть плагины <span aria-hidden="true">↘</span></a>
               <a class="button button-outline" href="#listen"><span class="triangle" aria-hidden="true"></span> Послушать</a>
             </div>
           </div>
-          <figure class="hero-figure" data-intro>
-            <div class="hero-art" id="signal-stage" data-scene="contour">
+          <figure class="hero-figure" data-intro="rack">
+            <div class="hero-art" id="signal-stage" data-scene="contour" data-depth>
               <canvas id="signal-art" aria-hidden="true"></canvas>
               <img id="signal-plugin" class="hero-front" src="./media/ui/contour.webp" width="1352" height="761" alt="Интерфейс эквалайзера PK Contour с настроенными полосами" fetchpriority="high">
             </div>
@@ -58,9 +59,20 @@
         </dl>
       </section>
 
+      <nav class="signal-route" aria-label="Каталог по этапам обработки">
+        <div class="shell route-inner" data-reveal="side">
+          <h2>Тракт обработки</h2>
+          <div class="route-chain">
+            <a class="route-link route-tone" href="#plugins" data-route-filter="tone"><i aria-hidden="true"></i>Тембр</a>
+            <a class="route-link route-dynamics" href="#plugins" data-route-filter="dynamics"><i aria-hidden="true"></i>Динамика</a>
+            <a class="route-link route-space" href="#plugins" data-route-filter="space"><i aria-hidden="true"></i>Пространство</a>
+          </div>
+        </div>
+      </nav>
+
       <section id="plugins" class="catalog-section">
         <div class="shell">
-          <div class="section-heading" data-reveal>
+          <div class="section-heading" data-reveal="side">
             <div><h2>Набор плагинов</h2><p>Найдите инструмент по задаче или откройте его карточку, чтобы рассмотреть интерфейс.</p></div>
             <p class="catalog-count" id="catalog-count" role="status">27 плагинов</p>
           </div>
@@ -86,7 +98,7 @@
 
       <section class="listen-section" id="listen">
         <div class="shell listen-inner">
-          <div class="listen-copy" data-reveal>
+          <div class="listen-copy" data-reveal="side">
             <h2 tabindex="-1">Услышьте<br> разницу.</h2>
             <p id="listen-help">Переключайте «До», «После» и «Разница» в одном месте записи. На графике видно, какие частоты изменились.</p>
             <div class="listen-reading" id="listen-reading" hidden>
@@ -94,7 +106,7 @@
               <strong id="band-change"></strong>
             </div>
           </div>
-          <div class="audio-panel" id="audio-panel" data-reveal>
+          <div class="audio-panel" id="audio-panel" data-reveal="lift">
             <div class="monitor-toolbar">
               <div class="demo-tabs" role="group" aria-label="Аудиодемо">
                 <button type="button" data-demo-option="air" aria-pressed="true">PK Air</button>
@@ -167,6 +179,15 @@ powershell -File tools\install.ps1</code></pre>
     </main>
 
     <footer class="site-footer">
+      <nav class="shell edition-nav" aria-label="Версии сайта" data-reveal="side">
+        <strong>Версии сайта</strong>
+        <div>
+          <a href="../v1/">1 · Первая</a>
+          <a href="../v2/">2 · Тёмная</a>
+          <a href="../v3/">3 · Цветная</a>
+          <a href="../v4/" aria-current="page">4 · Финальная</a>
+        </div>
+      </nav>
       <div class="shell footer-inner">
         <a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true">PK</span>PackAudio</a>
         <span>PK Plugin Pack · 0.1.0</span>

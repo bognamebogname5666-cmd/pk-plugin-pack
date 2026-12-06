@@ -7,6 +7,7 @@ const scenes = {
     name: 'PK Contour',
     type: 'параметрический эквалайзер',
     size: [1352, 761],
+    colors: ['#b66bff', '#dcc4ff', '#e8fa97'],
     shape: (x: number, depth: number, phase: number) =>
       .48 * bell(x, .17 + depth * .13, .10) -
       .32 * bell(x, .43 + depth * .12, .13) +
@@ -17,6 +18,7 @@ const scenes = {
     name: 'PK Tame',
     type: 'подавитель резонансов',
     size: [1252, 737],
+    colors: ['#f5b080', '#ffcf90', '#e4ec9a'],
     shape: (x: number, depth: number, phase: number) =>
       (.55 + .36 * depth) * bell(x, .31 + .025 * Math.sin(phase), .059 + .09 * depth) +
       (.92 - .54 * depth) * bell(x, .62 - .03 * Math.sin(phase), .048 + .085 * depth) -
@@ -26,6 +28,7 @@ const scenes = {
     name: 'PK Facet',
     type: 'волновой синтезатор',
     size: [1302, 841],
+    colors: ['#66e1c1', '#c0f4a7', '#ac91f5'],
     shape: (x: number, depth: number, phase: number) => {
       const t = (x - .02) * 9 - depth * .95 + Math.sin(phase * .65) * .22;
       return .52 * Math.sin(t) + (.1 + .2 * depth) * Math.sin(t * 2) + .1 * Math.sin(t * 3);
@@ -62,6 +65,12 @@ export function initSignalScenes() {
     const step = moving ? Math.min(1, (now - changed) / 580) : 1;
     const mix = 1 - (1 - step) ** 3;
     context.clearRect(0, 0, width, height);
+    const ink = context.createLinearGradient(0, 0, width, 0);
+    const colors = scenes[current].colors;
+    ink.addColorStop(0, colors[0]);
+    ink.addColorStop(.47, colors[1]);
+    ink.addColorStop(1, colors[2]);
+    context.strokeStyle = ink;
     const lineCount = width < 420 ? 31 : 47;
     for (let n = 0; n < lineCount; n++) {
       const depth = n / (lineCount - 1);
@@ -76,9 +85,10 @@ export function initSignalScenes() {
         else context.lineTo(x * (width + 2) - 1, y);
       }
       context.lineWidth = n % 10 === 0 ? 1.3 : .85;
-      context.strokeStyle = `rgba(255, 249, 244, ${.36 + .34 * (1 - depth)})`;
+      context.globalAlpha = .42 + .42 * (1 - depth);
       context.stroke();
     }
+    context.globalAlpha = 1;
   }
 
   function tick(now: number) {
@@ -139,6 +149,21 @@ export function initSignalScenes() {
   for (const button of buttons) button.addEventListener('click', () => {
     const id = button.dataset.sceneChoice;
     if (id === 'contour' || id === 'tame' || id === 'facet') void selectScene(id);
+  });
+  choices.addEventListener('keydown', event => {
+    const n = buttons.findIndex(button => button === event.target);
+    if (n < 0) return;
+    const destinations: Record<string, number> = {
+      ArrowLeft: (n + buttons.length - 1) % buttons.length,
+      ArrowRight: (n + 1) % buttons.length,
+      Home: 0,
+      End: buttons.length - 1
+    };
+    const target = destinations[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    buttons[target].focus();
+    buttons[target].click();
   });
   choices.hidden = false;
   new ResizeObserver(resize).observe(canvas);

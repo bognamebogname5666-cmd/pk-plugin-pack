@@ -75,6 +75,7 @@ export function initAudio() {
     const waveform = waveforms[activeTrack.id];
     const pulse = waveform[Math.min(waveform.length - 1, Math.floor(fraction * waveform.length))] / 100;
     playButton.style.setProperty('--pulse', String(pulse));
+    panel.style.setProperty('--energy', String(pulse));
     for (const [index, bar] of bars.entries()) bar.classList.toggle('is-played', (index + 1) / bars.length <= fraction);
     drawSpectrum(activeTrack.id, position);
   }
