@@ -25,6 +25,7 @@ const scratch = mkdtempSync(join(tempRoot, 'pk-pages-'));
 const output = join(root, 'pages-dist');
 try {
   run(process.execPath, [npm, 'run', 'build']);
+  run(process.execPath, [npm, 'run', 'build:studio:pages']);
   const old = {};
   for (const [edition, commit] of Object.entries(editions)) {
     console.log(`\nBuilding ${edition} from ${commit.slice(0, 7)}`);
@@ -40,7 +41,7 @@ try {
 
   const staging = join(scratch, 'publish');
   cpSync(old.v3, staging, { recursive: true });
-  for (const [edition, dist] of Object.entries({ ...old, v5: join(root, 'dist') })) {
+  for (const [edition, dist] of Object.entries({ ...old, v5: join(root, 'dist'), v6: join(root, 'dist-studio-pages') })) {
     if (!existsSync(join(dist, 'index.html'))) throw new Error(`${edition} has no built index.html.`);
     cpSync(dist, join(staging, edition), { recursive: true });
   }
@@ -52,7 +53,7 @@ try {
     rmSync(output, { recursive: true });
   }
   cpSync(staging, output, { recursive: true });
-  console.log('Pages output ready: / and /v1/, /v2/, /v3/, /v4/, /v5/');
+  console.log('Pages output ready: / and /v1/, /v2/, /v3/, /v4/, /v5/, /v6/');
 } finally {
   if (dirname(realpathSync(scratch)) === tempRoot) rmSync(scratch, { recursive: true, force: true });
 }

@@ -1,4 +1,8 @@
 node_modules/
 dist/
 pages-dist/
+dist-studio/
+dist-studio-pages/
+data-studio/
+.env
 *.log

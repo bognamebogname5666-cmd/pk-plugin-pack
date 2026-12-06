@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore 27 PackAudio plugins for Windows, hear real audio demos, and save your own shortlist.">
+  <title>PackAudio | Plugins for music production</title>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="preload" href="/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-line">
+      <a class="brand" href="/" aria-label="PackAudio home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Pack<span>Audio</span></a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu <span aria-hidden="true"></span></button>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="/plugins">Plugins</a><a href="/listen">Audio demos</a><a href="/faq">FAQ</a><a href="/support">Build guide</a>
+        <a class="nav-saved" href="/saved" data-server-only>Saved plugins</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <noscript><p class="wrap noscript">Enable JavaScript to browse the catalogue, play the interactive demos and manage your saved plugins.</p></noscript>
+    <div data-page="home" hidden>
+      <section class="studio-hero" aria-labelledby="studio-hero-title">
+        <img class="studio-hero-photo" src="./media/studio-console.webp" width="1920" height="768" alt="" loading="lazy" fetchpriority="high" decoding="async">
+        <div class="wrap studio-hero-layout">
+          <div class="studio-hero-copy">
+            <h1 id="studio-hero-title">Tools for the mix.</h1>
+            <p>27 plugins for mixing, mastering and sound design on Windows.</p>
+            <div class="actions"><a class="button button-signal" href="/plugins">Explore plugins</a><a class="button button-outline" href="/listen">Hear the demos</a></div>
+          </div>
+        </div>
+      </section>
+      <div class="format-strip">
+        <div class="wrap format-line"><span>PK Plugin Pack</span><a href="/support" aria-label="Windows x64 and VST3 build guide">Windows x64 / VST3</a></div>
+      </div>
+      <section class="campaign campaign-contour" data-reveal>
+        <div class="wrap campaign-layout">
+          <div class="campaign-copy">
+            <h2>PK Contour</h2>
+            <p>Shape the whole mix with up to 24 bands of parametric EQ.</p>
+            <div class="actions"><a class="button button-outline" href="/plugins/contour">Explore Contour</a></div>
+          </div>
+          <figure class="campaign-art">
+            <img src="/media/ui/contour.webp" width="1352" height="761" alt="PK Contour interface with a spectrum analyzer and equalizer curve" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+      <section class="campaign campaign-air" data-reveal>
+        <div class="wrap campaign-layout">
+          <div class="campaign-copy">
+            <h2>PK Air</h2>
+            <p>Bring out upper-mid detail and top-end air. Hear both controls on the same vocal take.</p>
+            <div class="actions"><a class="button button-signal" href="/listen?demo=air">Compare Dry and Processed</a><a class="inline-link" href="/plugins/air">Explore Air</a></div>
+          </div>
+          <figure class="campaign-art"><img src="/media/ui/air.webp" width="852" height="487" alt="PK Air interface with Mid Air and High Air controls" loading="lazy" decoding="async"></figure>
+        </div>
+      </section>
+      <section class="campaign campaign-facet" data-reveal>
+        <div class="wrap campaign-layout">
+          <div class="campaign-copy">
+            <h2>PK Facet</h2>
+            <p>Layer wavetable oscillators, set sounds in motion with Chop, and route modulation your way.</p>
+            <div class="actions"><a class="button button-outline" href="/plugins/facet">Explore Facet</a><a class="inline-link" href="/listen?demo=facet">Hear three patches</a></div>
+          </div>
+          <figure class="campaign-art"><img src="/media/ui/facet.webp" width="1302" height="841" alt="PK Facet interface with oscillators and modulation controls" loading="lazy" decoding="async"></figure>
+        </div>
+      </section>
+      <section class="home-index" data-reveal>
+        <div class="wrap index-layout">
+          <div><h2>Find your next tool.</h2><p>Explore all 27 plugins by the job you need them to do.</p><a class="button button-outline" href="/plugins">Browse the catalogue</a></div>
+          <nav class="index-categories" aria-label="Browse plugin categories">
+            <a href="/plugins?category=tone">Tone <span aria-hidden="true">↗</span></a><a href="/plugins?category=voice">Voice <span aria-hidden="true">↗</span></a>
+            <a href="/plugins?category=dynamics">Dynamics <span aria-hidden="true">↗</span></a><a href="/plugins?category=space">Space <span aria-hidden="true">↗</span></a>
+            <a href="/plugins?category=time">Time <span aria-hidden="true">↗</span></a><a href="/plugins?category=instrument">Instruments <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </section>
+      <section class="section-band" data-reveal>
+        <div class="wrap band-layout"><div><h2>Start with the right setup.</h2><p>Check Windows requirements and see how to build the pack and scan it in your DAW.</p><div class="actions"><a class="button button-light" href="/support">Open the build guide</a></div></div><div class="home-faq"><h3>Frequently asked questions</h3><div id="home-faq-list"></div><a class="inline-link" href="/faq">All questions <span aria-hidden="true">↗</span></a></div></div>
+      </section>
+    </div>
+    <div data-page="catalogue" hidden>
+      <section class="wrap inner">
+        <h1>Plugins</h1><p class="intro">Find tools for mixing, mastering and sound design.</p>
+        <form id="filters" class="filters" action="/plugins" method="get">
+          <label>Search plugins<input id="search" name="q" type="search" maxlength="80" placeholder="Name, function or effect"></label>
+          <label><span id="category-label">Category</span><select id="category" name="category" aria-labelledby="category-label"><option value="">All categories</option></select></label>
+          <button class="button button-dark" type="submit">Search</button>
+          <a id="reset" class="inline-link" href="/plugins">Clear filters</a>
+        </form>
+        <p class="result-status" id="results-status" role="status">Loading plugins…</p>
+        <ul class="catalogue-list" id="results"></ul>
+      </section>
+    </div>
+    <div data-page="plugin" hidden>
+      <section class="wrap inner" id="plugin-view"><h1>Plugin details</h1><p role="status">Loading plugin…</p></section>
+    </div>
+    <div data-page="listen" hidden>
+      <section class="wrap listening" id="listen" aria-labelledby="listen-heading">
+        <div class="listen-copy">
+          <h1 id="listen-heading">Hear the difference.</h1>
+          <p id="listen-help">Switch between the dry vocal, PK Air processing and the isolated difference. Each mode follows the same playhead.</p>
+          <div class="listen-reading" id="listen-reading" hidden>
+            <strong id="band-change"></strong>
+            <span id="band-range"></span>
+          </div>
+        </div>
+        <div class="audio-panel" id="audio-panel">
+          <div class="monitor-top">
+            <div class="demo-tabs" role="group" aria-label="Audio demos">
+              <button type="button" data-demo-option="air" aria-pressed="true">PK Air</button>
+              <button type="button" data-demo-option="facet" aria-pressed="false">PK Facet</button>
+            </div>
+            <div class="demo-variants" id="demo-variants" role="group" aria-label="Playback source"></div>
+          </div>
+          <div class="monitor-body">
+            <div class="player-head">
+              <div><h2 id="demo-title">Vocal presence</h2><p id="demo-description">Mid Air and High Air, both at 60%</p></div>
+              <span id="monitor-status">Dry</span>
+            </div>
+            <figure class="spectrum" id="spectrum" aria-labelledby="spectrum-caption">
+              <figcaption id="spectrum-caption">
+                <span>Spectrum <span class="units">/ dBFS</span></span>
+                <span class="spectrum-legend" id="spectrum-legend" aria-hidden="true">
+                  <span class="trace-before">Dry</span><span class="trace-after">Processed</span>
+                </span>
+              </figcaption>
+              <div class="spectrum-plot">
+                <canvas id="spectrum-canvas" aria-hidden="true"></canvas>
+                <div class="spectrum-volumes" aria-hidden="true"><span>−6</span><span>−27</span><span>−48</span><span>−69</span><span>−90</span></div>
+              </div>
+              <div class="spectrum-frequencies" data-axis="full" aria-hidden="true">
+                <span style="--at: 0%">100 Hz</span><span style="--at: 31%">500</span><span style="--at: 44.34%">1k</span><span style="--at: 57.7%">2k</span><span style="--at: 71.04%">4k</span><span style="--at: 84.4%">8k</span><span style="--at: 100%">18k</span>
+              </div>
+              <div class="spectrum-frequencies" data-axis="focus" aria-hidden="true" hidden>
+                <span style="--at: 0%">4 kHz</span><span style="--at: 27.52%">5k</span><span style="--at: 50%">6k</span><span style="--at: 69.01%">7k</span><span style="--at: 85.48%">8k</span><span style="--at: 100%">9k</span>
+              </div>
+            </figure>
+            <div class="transport">
+              <button type="button" class="play-button" id="audio-toggle" aria-label="Play"><span class="play-mark" aria-hidden="true"></span></button>
+              <div class="timeline">
+                <div class="wave" id="audio-wave" aria-hidden="true"></div>
+                <label class="sr-only" for="audio-seek">Playback position</label>
+                <input type="range" id="audio-seek" min="0" max="1000" value="0">
+              </div>
+              <span id="audio-time">0:00 / 0:08</span>
+            </div>
+            <div class="player-foot">
+              <button type="button" id="spectrum-focus" aria-pressed="false" aria-controls="spectrum">Zoom to 4 to 9 kHz</button>
+              <button type="button" id="audio-mute" aria-label="Mute" aria-pressed="false">Sound on</button>
+            </div>
+            <p class="audio-error" id="audio-error" role="status" hidden>The recording couldn’t load. Try playing it again or choose another take.</p>
+            <audio id="audio" preload="none" src="/media/audio/air-dry.mp3"></audio>
+            <noscript><audio controls preload="none" src="/media/audio/air-dry.mp3"></audio><audio controls preload="none" src="/media/audio/air-wet.mp3"></audio></noscript>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div data-page="saved" hidden>
+      <section class="wrap inner">
+        <h1>Saved plugins</h1><p class="intro">Keep a shortlist for your next session. Your list is available in this browser.</p>
+        <p class="result-status" id="saved-status" role="status">Loading saved plugins…</p>
+        <ul class="catalogue-list" id="saved-results"></ul>
+        <a class="button button-dark" href="/plugins">Browse plugins</a>
+      </section>
+    </div>
+    <div data-page="faq" hidden>
+      <section class="wrap inner">
+        <h1>Frequently asked questions</h1>
+        <div class="faq-list">
+          <details><summary>What’s in PK Plugin Pack?</summary><p>The pack contains 26 effects and Facet, a wavetable synthesizer. <a href="/plugins">Browse the 27 plugins</a> by name or category.</p></details>
+          <details><summary>What platform and plugin formats are documented?</summary><p>The handoff targets Windows x64 and builds VST3 and standalone applications. Check the <a href="/support">build guide</a> for the required tools and scan path.</p></details>
+          <details><summary>Where can I get an installer?</summary><p>The handoff contains the plugin source code and a build recipe. If you have the source archive, follow the <a href="/support">Windows build guide</a> to generate the plugins locally.</p></details>
+          <details><summary>What do Dry, Processed and Delta mean?</summary><p>Dry is the original vocal. Processed is the same take through PK Air. Delta is the difference between the two signals, boosted for listening. Switch modes on the <a href="/listen?demo=air">audio demos</a> page.</p></details>
+          <details data-server-only><summary>Where is my saved list stored?</summary><p>PackAudio stores the list in its database. A cookie lets this browser reopen the list. Clearing the site’s cookies disconnects this browser from the old list.</p></details>
+        </div>
+      </section>
+    </div>
+    <div data-page="support" hidden>
+      <section class="wrap inner">
+        <h1>Build guide</h1><p class="intro">Build PK Plugin Pack from the source archive and load the VST3 plugins in your Windows DAW.</p>
+        <div class="guide">
+          <section><h2>Before you build</h2><p>The handoff recipe uses Windows x64, Visual Studio 2022 or Build Tools 2022 with the Desktop development with C++ workload, and CMake 3.25 or later. The archive includes JUCE 9.0.6. Its README also documents a Visual Studio 2026 setup with CMake 4.x.</p></section>
+          <section><h2>Build and install</h2><p>Extract the handoff from PowerShell with <code>tar -xf PluginPack-handoff.zip</code>. Open PowerShell inside the extracted <code>PluginPack</code> folder and run:</p>
+            <div class="commands"><button id="copy-commands" type="button">Copy commands</button><pre><code id="build-commands">cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+cmake --build build --config Release
+powershell -File tools\install.ps1</code></pre></div><p id="copy-status" role="status"></p>
+          </section>
+          <section><h2>Scan from your DAW</h2><p>If the plugins don’t appear after installing, add <code>%LOCALAPPDATA%\Programs\Common\VST3</code> to the DAW’s scan paths and rescan.</p><a class="inline-link" href="/faq">Frequently asked questions <span aria-hidden="true">↗</span></a></section>
+        </div>
+      </section>
+    </div>
+    <div data-page="privacy" hidden>
+      <section class="wrap inner">
+        <h1>Privacy</h1>
+        <div class="guide" data-server-only><p>This site uses a cookie when you save a plugin. It contains a random identifier that lets this browser reopen the list. The cookie lasts up to one year.</p><p>The database stores that identifier and which plugins you saved. You can remove individual entries from <a href="/saved">Saved plugins</a> or disconnect the browser from the list by clearing site cookies.</p></div>
+        <div class="guide" data-pages-only><p>GitHub Pages hosts this public edition. GitHub logs visitors’ IP addresses for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p></div>
+      </section>
+    </div>
+    <div data-page="missing" hidden>
+      <section class="wrap inner"><h1>Page unavailable</h1><p class="intro">Check the address or head to the plugin catalogue.</p><a class="button button-dark" href="/plugins">Browse plugins</a></section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-layout">
+      <div><a class="brand" href="/" aria-label="PackAudio home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Pack<span>Audio</span></a><p>Audio tools for music production.</p></div>
+      <nav aria-label="Footer navigation"><a href="/plugins">Plugins</a><a href="/listen">Audio demos</a><a href="/faq">FAQ</a><a href="/support">Build guide</a><a href="/saved" data-server-only>Saved plugins</a><a href="/privacy">Privacy</a></nav>
+    </div>
+  </footer>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
