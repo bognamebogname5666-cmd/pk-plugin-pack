@@ -8,6 +8,8 @@
     "dev": "vite --host 127.0.0.1 --port 4173",
     "build": "tsc --noEmit && vite build",
     "build:pages": "node build/pages.mjs",
+    "dev:v1": "vite --config vite.storefront.config.mjs --host 127.0.0.1 --port 4187",
+    "build:v1": "tsc --noEmit && vite build --config vite.storefront.config.mjs --mode pages && node build/storefront-pages.mjs",
     "build:studio": "tsc --noEmit && vite build --config vite.studio.config.mjs",
     "build:studio:pages": "tsc --noEmit && vite build --config vite.studio.config.mjs --mode pages && node build/studio-pages.mjs",
     "start:studio": "node --env-file-if-exists=.env server/start.mjs",

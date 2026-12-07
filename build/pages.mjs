@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 
 const root = realpathSync(fileURLToPath(new URL('../', import.meta.url)));
 const editions = {
-  v1: '0057b627bff5b370ad10f74e9d4f2aa86e7d5792',
   v2: '7a1db662246e4dff135400683494908c02dfd384',
   v3: '68df4cb6af65c153a5761a66a4abbf3b0b55aac8',
   v4: '9d9adc216e7ab8aa1cddb1f700730f491ede3099'
@@ -25,6 +24,7 @@ const scratch = mkdtempSync(join(tempRoot, 'pk-pages-'));
 const output = join(root, 'pages-dist');
 try {
   run(process.execPath, [npm, 'run', 'build']);
+  run(process.execPath, [npm, 'run', 'build:v1']);
   run(process.execPath, [npm, 'run', 'build:studio:pages']);
   const old = {};
   for (const [edition, commit] of Object.entries(editions)) {
@@ -41,7 +41,7 @@ try {
 
   const staging = join(scratch, 'publish');
   cpSync(old.v3, staging, { recursive: true });
-  for (const [edition, dist] of Object.entries({ ...old, v5: join(root, 'dist'), v6: join(root, 'dist-studio-pages') })) {
+  for (const [edition, dist] of Object.entries({ ...old, v1: join(root, 'dist-storefront'), v5: join(root, 'dist'), v6: join(root, 'dist-studio-pages') })) {
     if (!existsSync(join(dist, 'index.html'))) throw new Error(`${edition} has no built index.html.`);
     cpSync(dist, join(staging, edition), { recursive: true });
   }

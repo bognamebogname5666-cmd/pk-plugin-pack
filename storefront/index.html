@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse PackAudio VST3 plugins for Windows, hear the demos, and explore the storefront preview.">
+  <meta name="theme-color" content="#152327">
+  <title>PackAudio | Plugin storefront</title>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="preload" href="/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="header"></div>
+  <main id="main" tabindex="-1"><noscript><p>Enable JavaScript to search the catalogue, play audio and use the demo cart.</p></noscript></main>
+  <div id="footer"></div>
+  <p class="toast" id="site-status" role="status"></p>
+  <template id="demo-template">
+      <section class="listening" id="listen" aria-labelledby="listen-heading">
+        <div class="listen-copy">
+          <h3 id="listen-heading">Hear the difference</h3>
+          <p id="listen-help">Switch between the dry vocal, PK Air processing and the isolated difference. Each mode follows the same playhead.</p>
+          <div class="listen-reading" id="listen-reading" hidden>
+            <strong id="band-change"></strong>
+            <span id="band-range"></span>
+          </div>
+        </div>
+        <div class="audio-panel" id="audio-panel">
+          <div class="monitor-top">
+            <div class="demo-tabs" role="group" aria-label="Audio demos">
+              <button type="button" data-demo-option="air" aria-pressed="true">PK Air</button>
+              <button type="button" data-demo-option="facet" aria-pressed="false">PK Facet</button>
+            </div>
+            <div class="demo-variants" id="demo-variants" role="group" aria-label="Playback source"></div>
+          </div>
+          <div class="monitor-body">
+            <div class="player-head">
+              <div><p class="demo-title" id="demo-title">Vocal presence</p><p id="demo-description">Mid Air and High Air, both at 60%</p></div>
+              <span id="monitor-status">Dry</span>
+            </div>
+            <figure class="spectrum" id="spectrum" aria-labelledby="spectrum-caption">
+              <figcaption id="spectrum-caption">
+                <span>Spectrum <span class="units">/ dBFS</span></span>
+                <span class="spectrum-legend" id="spectrum-legend" aria-hidden="true">
+                  <span class="trace-before">Dry</span><span class="trace-after">Processed</span>
+                </span>
+              </figcaption>
+              <div class="spectrum-plot">
+                <canvas id="spectrum-canvas" aria-hidden="true"></canvas>
+                <div class="spectrum-volumes" aria-hidden="true"><span>−6</span><span>−27</span><span>−48</span><span>−69</span><span>−90</span></div>
+              </div>
+              <div class="spectrum-frequencies" data-axis="full" aria-hidden="true">
+                <span style="--at: 0%">100 Hz</span><span style="--at: 31%">500</span><span style="--at: 44.34%">1k</span><span style="--at: 57.7%">2k</span><span style="--at: 71.04%">4k</span><span style="--at: 84.4%">8k</span><span style="--at: 100%">18k</span>
+              </div>
+              <div class="spectrum-frequencies" data-axis="focus" aria-hidden="true" hidden>
+                <span style="--at: 0%">4 kHz</span><span style="--at: 27.52%">5k</span><span style="--at: 50%">6k</span><span style="--at: 69.01%">7k</span><span style="--at: 85.48%">8k</span><span style="--at: 100%">9k</span>
+              </div>
+            </figure>
+            <div class="transport">
+              <button type="button" class="play-button" id="audio-toggle" aria-label="Play"><span class="play-mark" aria-hidden="true"></span></button>
+              <div class="timeline">
+                <div class="wave" id="audio-wave" aria-hidden="true"></div>
+                <label class="sr-only" for="audio-seek">Playback position</label>
+                <input type="range" id="audio-seek" min="0" max="1000" value="0">
+              </div>
+              <span id="audio-time">0:00 / 0:08</span>
+            </div>
+            <div class="player-foot">
+              <button type="button" id="spectrum-focus" aria-pressed="false" aria-controls="spectrum">Zoom to 4 to 9 kHz</button>
+              <button type="button" id="audio-mute" aria-label="Mute" aria-pressed="false">Sound on</button>
+            </div>
+            <p class="audio-error" id="audio-error" role="status" hidden>The recording couldn’t load. Try playing it again or choose another take.</p>
+            <audio id="audio" preload="none" src="/media/audio/air-dry.mp3"></audio>
+            <noscript><audio controls preload="none" src="/media/audio/air-dry.mp3"></audio><audio controls preload="none" src="/media/audio/air-wet.mp3"></audio></noscript>
+          </div>
+        </div>
+      </section>
+  </template>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -3,6 +3,7 @@ dist/
 pages-dist/
 dist-studio/
 dist-studio-pages/
+dist-storefront/
 data-studio/
 .env
 *.log
